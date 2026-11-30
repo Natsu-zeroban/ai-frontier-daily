@@ -265,7 +265,8 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-issue="v87" data-vol="vol.87"><span class="vv">VOL.87 <span class="new">最新</span></span><span class="dd">2026·11·27 · 先让它会验收</span></button>
+    <button class="tab active" data-issue="v88" data-vol="vol.88"><span class="vv">VOL.88 <span class="new">最新</span></span><span class="dd">2026·11·30 · 拆掉与拆开</span></button>
+    <button class="tab" data-issue="v87" data-vol="vol.87"><span class="vv">VOL.87</span><span class="dd">2026·11·27 · 先让它会验收</span></button>
     <button class="tab" data-issue="v86" data-vol="vol.86"><span class="vv">VOL.86</span><span class="dd">2026·11·26 · 对着画面干活</span></button>
     <button class="tab" data-issue="v85" data-vol="vol.85"><span class="vv">VOL.85</span><span class="dd">2026·11·25 · 做一遍，记下来</span></button>
     <button class="tab" data-issue="v84" data-vol="vol.84"><span class="vv">VOL.84</span><span class="dd">2026·11·24 · 字不会糊</span></button>
@@ -354,8 +355,131 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
     <button class="tab" data-issue="v1" data-vol="vol.01"><span class="vv">VOL.01</span><span class="dd">2026·07·14 · 上手指南</span></button>
   </nav>
 
+  <!-- ==================== VOL.88 ==================== -->
+  <section class="issue active" id="v88">
+    <div class="issue-head">
+      <div class="issue-vol">VOL.88 / 2026·11·30</div>
+      <h2 class="issue-theme">拆掉与拆开</h2>
+      <p class="issue-lead">两篇都在讲拆。一篇说模型变强以后，给 AI 套的长提示词、专用工具和多 AI 分工，很多该拆掉了；另一篇用 AI 做短片，把画面、镜头、声音拆开交给不同的工具。</p>
+      <div class="issue-toc">
+        <a href="#v88-1"><span class="ix">01</span><span>模型变强了，给它套的规矩该拆了</span><span class="cat">干货·观点</span></a>
+        <a href="#v88-2"><span class="ix">02</span><span>AI 拍短片：画面、镜头、声音各交给擅长的工具</span><span class="cat">干货·实战</span></a>
+      </div>
+    </div>
+
+    <article class="thread" id="v88-1">
+      <div class="thread-top"><span class="thread-ix">01</span><h3>模型变强了，给它套的规矩该拆了</h3></div>
+      <div class="meta"><span class="tag op">干货·观点</span><span class="sep">·</span>AI决策者洞察（AIE Shanghai 2026 大会观察；嘉宾数据多为现场口述或自家测试）<span class="sep">·</span><a href="https://mp.weixin.qq.com/s/j5Y72ktmVDXM4c9eSBD8Kw">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>用 AI 干活时，人们习惯在模型外面套一层"壳"：几千字的提示词、一堆专用工具、几个分工的 AI 互相传话。在上海的 AI 工程师大会上，好几家一线团队讲了同一个经验：模型变强以后，这层壳很多已经从扶手变成了绊脚石，<b>拆薄了反而更准、更省钱</b>。但钱、权限这类环节仍要人把关，而且动手删之前，得先有一套能比较前后效果的测试题。</div>
+
+        <div class="detail">
+          <h4 class="blk">拆掉什么</h4>
+          <ul class="points">
+            <li><b>提示词砍掉大半。</b><span class="eg">Anthropic 把 Claude Code 的系统提示词砍掉了 80%。"调用工具前先汇报""报错时怎么安抚用户"这类话，模型训练时已经学会了，再写进去只是占地方。OpenAI 用 Codex 写项目时，给 AI 看的说明文件 AGENTS.md 起初写成几百行的百科，很快就和实际代码对不上；后来压到 100 行以内，只当目录，细则放进文档和自动测试，让 AI 用到时自己去翻。</span></li>
+            <li><b>一个强 AI 常常胜过一群分工的 AI。</b><span class="eg">Vercel 给内部一个查数据的 AI 做了 16 个专用工具，准确率一直卡在 80%。后来删掉约八成，只留一个能在电脑里翻文件的通用命令工具，准确率到了 100%，速度快了 3.5 倍。做 AI 编程工具 Devin 的团队解释了原因：几个 AI 各看一部分信息，各自在命名、格式上做了不同的假设，拼到一起就对不上。他们现在的边界是：几个 AI 同时干只用来查资料，真正动手改东西，收回给一个主 AI 做。</span></li>
+            <li><b>删之前先问四个问题。</b><span class="eg">MiniMax 每加一个功能都要过四问：删掉它，结果会变差吗？对模型本身有意义吗？出错了怎么撤回？拿什么测？还没有测试题的时候，既别凭感觉加，也别凭感觉删。</span></li>
+          </ul>
+
+          <h4 class="blk">把上下文当内存来省着用</h4>
+          <ul class="points">
+            <li><b>塞得多不等于读得准。</b><span class="eg">上下文就是每次发给 AI 的全部内容：指令、资料、聊天记录。现在的模型能装下上百万字，但研究发现，它对开头和结尾抓得准，中间的内容容易漏；内容越长，它越容易悄悄忘掉前面交代过的要求，而且不会报错。</span></li>
+            <li><b>每轮开头保持不变，能省很多钱。</b><span class="eg">AI 做一件复杂的活，要连续调用模型几十轮。只要每轮开头那段（系统指令、工具清单）一字不改，服务端就能复用上一轮算好的结果，费用低很多，Manus 说能低到十分之一左右。开头插一个时间戳、中途增删工具，就得全部重算。所以工具别一股脑塞进去：Stripe 内部有约 500 个工具，每次任务只挑约 15 个给 AI。</span></li>
+            <li><b>大段内容存成文件，它只记位置。</b><span class="eg">网页源码、报错日志直接写进文件，AI 只记文件在哪和一句摘要，用到再去翻。长任务还要设上限：Stripe 让 AI 修自动测试的报错，最多重试 2 轮，过不了就交给人，免得它在死循环里一直花钱。</span></li>
+          </ul>
+
+          <h4 class="blk">给它熟悉的格式</h4>
+          <ul class="points">
+            <li><b>别逼 AI 写你家的私有格式。</b><span class="eg">做 AI 视频的 HeyGen 早期让 AI 直接生成自家编辑器的配置文件，一份两千到一万行。AI 写出来格式都对，却看不出两段文字渲染后叠在了一起，非得截图给它看才发现。负责人比喻："就像让莎士比亚写中文诗。"后来他们改成让 AI 用网页代码（HTML）描述画面，再自动渲染成视频，效果好了很多；而且模型写网页的能力每升一代，视频质量就跟着涨。模型读得最多的是代码、网页这些通用格式，翻译成它熟悉的语言，本身就是一种减法。</span></li>
+            <li><b>没有工程团队，会议记录也能当上下文。</b><span class="eg">AI 社区 WaytoAGI 把所有会议录音和讨论自动存进云端知识库，不留在个人电脑里；同一件事做过两次以上，就整理成固定流程。他们觉得远程开会反而有优势：当面交代完就散了，远程会议留下的文字记录，团队和 AI 以后都能接着用。</span></li>
+          </ul>
+
+          <h4 class="blk">哪些不能拆</h4>
+          <ul class="points">
+            <li><b>只喊"继续"，会烧钱又返工。</b><span class="eg">Manus 有位同事一个月花掉 10 万美元的模型调用费，复盘发现，他面对复杂需求全程只对 AI 说"继续"，结果大面积返工。方案怎么定、任务怎么拆、每个阶段验不验收，仍然得人来拍板。</span></li>
+            <li><b>钱、权限、合规照样锁死。</b><span class="eg">这些环节继续用写死的规则加人工审批，比如 Stripe 用固定规则挑工具，Manus 的支付模块改动要人批。另外，AI 在编程跑分上已接近满分，但在更广泛的真实任务里，仍有约三分之一会失败。</span></li>
+          </ul>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>只改外壳也能涨分</b>：LangChain 不换模型，只加了"把资料存进文件、自动压缩上下文、交活前自检"这几样，测试得分从 52.8% 涨到 66.5%。</li>
+              <li><b>跑一整夜的任务</b>：阶跃星辰把"想"和"做"分开，云端负责规划和验收，本地电脑或远程沙箱负责执行，笔记本合上盖子任务也能接着跑。他们让 AI 连续优化了 22 小时程序。</li>
+              <li><b>团队记忆分层</b>：Knowledge Labs 把记忆分成手头在做的、完整的执行记录、提炼过的知识三层，过时的内容让它自然淡掉。他们的实验里，把团队经验整理好、按需喂给模型，比直接训练进模型效果好。</li>
+              <li><b>本周可以做的三件事</b>：挑 20 个真实的历史任务，把提示词砍一半、关掉多余的工具和子 AI 对比跑一遍；翻一周的调用记录，看每次塞了多少用不上的东西；检查团队是在教 AI 迁就老系统，还是在把文档和验收标准整理成 AI 和人都能读的样子。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <article class="thread" id="v88-2">
+      <div class="thread-top"><span class="thread-ix">02</span><h3>AI 拍短片：画面、镜头、声音各交给擅长的工具</h3></div>
+      <div class="meta"><span class="tag">干货·实战</span><span class="sep">·</span>Eian（X 长文，个人实测，主观）<span class="sep">·</span><a href="https://x.com/EianLu/status/2126262323526689126">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>Eian 做 AI 短片时，出图、出视频、配乐、音效、拆音轨、剪辑各用一样工具，再让 Claude Code 统一调度。这篇是他踩出来的具体做法：参考图怎么备、视频提示词怎么按镜头写、镜头语言怎么用大白话描述。最值得记的一条是<b>声音别让视频模型一手包办</b>：每段视频自带的音乐都不一样，接在一起会乱，得拆掉重配。想用 AI 做剧情过场或宣传短片，可以照着这套分工来。</div>
+
+        <div class="detail">
+          <h4 class="blk">出图：先把风格和参考图备齐</h4>
+          <ul class="points">
+            <li><b>用 Midjourney 锁住风格。</b><span class="eg">Midjourney（简称 MJ）是一款 AI 画图工具。他觉得要风格很强的画面，MJ 最靠谱，因为它有两招。一是风格代码：提示词最后加 --sref 和一串数字，就按同一种风格出图；还没有代码，就先写 --sref random，碰到喜欢的结果把数字记下来。二是情绪板：把一组风格统一的图传进 Moodboards，出图时会自动带上 --p 代码。这样出几百张图放在一起也不容易跑偏。</span></li>
+            <li><b>每个镜头备三类图。</b><span class="eg">每个场景一张全景；每个露脸的人一套定妆照，包括正脸、全身和手（手常被忽略，但很多镜头会拍到手部动作）；还有关键道具，比如信、证件。定妆照和道具尽量用纯色背景，背景里的杂物会被带进视频。先出一张满意的正脸，再拿它当参考出全身和手，长相更容易一致。</span></li>
+            <li><b>两个会坑视频的细节。</b><span class="eg">参考图上别有波浪一样的纹路，模型会把它当成水，在视频里让它流起来。同一地点出了几张不同视角的场景图，要核对每张里门、窗、桌子的位置是否一致，对不上就重出，或者只留一张。</span></li>
+          </ul>
+
+          <h4 class="blk">视频：Seedance 提示词怎么写</h4>
+          <ul class="points">
+            <li><b>一条视频有几个镜头，就分几段写。</b><span class="eg">Seedance 是字节的视频生成模型，给它参考图和文字，它生成带声音的视频片段。写提示词时，先把参考图逐张标清是什么，比如"便利店门口全景 @图像1，女主角定妆照 @图像2"，不标清楚，模型会把场景和人物搞串。场景全景后面加一句"不作为关键帧"，告诉它这张只用来参考，别直接拍成画面。每个镜头标起止秒数，写景别、运镜和画面内容，脚步声、台词这些单独写在最后的"声音设计"里。比如："镜头02｜5—10秒，过肩中近景，镜头极慢地向前推近……第 7 秒，她轻声说：'你也没带伞？'"</span></li>
+            <li><b>人脸稳和机位稳，只能挑一个。</b><span class="eg">参考图模式能带上定妆照，人脸最稳；首帧模式直接指定第一帧画面，机位最稳，但带不了定妆照。他的选法：只重拍一个镜头、画面里又没有要认脸的人，用首帧模式；要人脸不变，就用参考图模式，在两条视频接头的地方换个机位，或插一个别的镜头，把跳的那一下盖过去。</span></li>
+            <li><b>参考图比文字说了算。</b><span class="eg">两者冲突时，模型听参考图的。比如拿上一条的截图当参考，文字里写"换成高处俯拍"，出来还是原来的机位。所以要换机位就别给截图，给定妆照再用文字写清；要拍人物背面就给背面图；不想在视频里出现的东西，必须从参考图上去掉。</span></li>
+          </ul>
+
+          <h4 class="blk">镜头语言：用大白话写进提示词</h4>
+          <ul class="points">
+            <li><b>景别就是人在画面里占多大。</b><span class="eg">远景人很小，主要拍环境；全景从头到脚都在画面里；中景拍到腰部以上，大部分对话和动作够用；近景拍到胸口以上，适合重要台词；特写只拍脸，或一只手、一件东西。一场戏要有远有近，一直用同一种，看久了会闷。他还整理了过肩、慢推、手持、贴地低机位等十几种拍法，每种写了适合什么情境，换掉方括号里的内容就能用。</span></li>
+            <li><b>拉焦要写清五件事。</b><span class="eg">拉焦就是焦点从一个东西移到另一个东西。提示词开头写"前后景拉焦"；说清焦点一开始在哪；焦点为什么动，比如有人说话、目光被吸引；焦点落到哪，原来清楚的地方怎么变，比如随之虚化；最后可以加一句"大光圈浅景深"，让虚实变化更明显。</span></li>
+            <li><b>两人对话戏这样排机位。</b><span class="eg">先用全景交代两人在哪、谁左谁右；再越过 A 的肩膀拍 B 说话，然后反过来拍 A 回话，两个镜头来回切；情绪最重的那句给说话人一个近景；中间插一个道具特写，让观众喘口气，也方便剪辑。关键是 A 始终在左、B 始终在右。人多时先画一张从上往下看的站位图，每个镜头的提示词里都写明"巷口在画面左边"这类方位。</span></li>
+          </ul>
+
+          <h4 class="blk">声音：拆成四块，各用各的工具</h4>
+          <ul class="points">
+            <li><b>为什么不让一个模型全包。</b><span class="eg">Seedance 每条视频都会自己配一段音乐，每条都不一样，剪在一起就是每切一个镜头换一首；而且台词、音效、音乐混在一条音轨里，想把台词调响，音乐也跟着响。豆包的音频模型一句话能出对白、配乐和环境声，但它不看画面，音效对不上。所以他拆成四块：人声和要对上画面的音效，让 Seedance 生成视频时一起出；视频里自带的音乐，用开源模型 BandIt Plus（能把一段声音拆成人声、音乐、音效三层）拆掉；配乐用 AI 作曲工具 Suno；环境声用豆包。</span></li>
+            <li><b>台词要在生成视频时就写进去。</b><span class="eg">后期再配，嘴型对不上。写清谁说、第几秒、什么语气，比如"第 3 秒，她压低声音、带着警告的语气说：'别动。'"。画面外有人说话时，要写明画面里露脸的人嘴巴不动，不然模型会让他去对口型。</span></li>
+            <li><b>同一个人，每段都是一个声音。</b><span class="eg">视频是一段段拍的，同一个人的声音也会变。他在这人第一次开口的那条拍好后，把人声拆出来，剪一句 2 秒以上、没有音乐和杂音的台词当声音样本，之后拍到这个人每条都带上。他让 AI 量过，两条视频里的音高几乎一样。</span></li>
+            <li><b>配乐先定一段主旋律。</b><span class="eg">他一开始几首配乐各写各的，放在一起不像一部片子。后来先定开场那段主旋律，再用 Suno 的 Cover 功能按每场的情绪翻成不同版本。翻的时候 Audio Influence 调到 70% 左右，旋律不容易跑，情绪又能变；风格栏写短标签就行，别写长句子。</span></li>
+          </ul>
+
+          <h4 class="blk">后期：不会剪辑软件也行</h4>
+          <ul class="points">
+            <li><b>难的是把要求说具体。</b><span class="eg">剪辑、调色、混音、字幕，都让 Claude 写脚本调用 ffmpeg（一个处理音视频的命令行工具）去跑，不用自己会代码。但"帮我剪一下""调好看一点"这种话，它只能猜。剪辑先让它列一张剪辑表，你在表上改，比在对话里来回说清楚得多；转场要写清在哪、用什么、多长，不写清楚，它会觉得"加个转场更好看"，到处加叠化；调色直接给一张参考图，先出小样。</span></li>
+            <li><b>开工第一天先建好文件夹。</b><span class="eg">一部片子的图、视频、声音加起来几百上千个文件，最怕找不到哪条视频用了哪张参考图、哪个是最新版。他让 Claude 先建好项目文件夹，最好用的是"每条视频一个文件夹"，这一条的提示词、参考图和生成的视频都放在一起。</span></li>
+          </ul>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>现成的提示词模板</b>：出图、拆镜头、十几种运镜、装 BandIt Plus、剪辑表、调色、混音、字幕、出片，原文都配了可直接复制的提示词，换掉方括号里的内容就能用。</li>
+              <li><b>音效提示词四件事</b>：什么在响（门、脚步、对讲机）、在什么地方（空房间、隔着一堵墙）、什么质感（闷的、远的、带电流的）、多长（一声还是持续 30 秒）。</li>
+              <li><b>字幕</b>：时间一定要先检查一遍，早出来半秒、晚消失半秒，看着都别扭。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <div class="takeaway">
+      <div class="kk">// 本期串读</div>
+      <h3>先看清谁擅长什么，再决定拆掉还是拆开</h3>
+      <ul class="points">
+        <li>规矩和分工是用来补 AI 做不到的事的。它已经会了，就拆掉，比如那些教它"调工具前先汇报"的提示词。</li>
+        <li>一个模型做不好的部分，拆出来交给更擅长的工具，比如视频自带的配乐交给 Suno 重做。</li>      </ul>
+    </div>
+  </section>
+
   <!-- ==================== VOL.87 ==================== -->
-  <section class="issue active" id="v87">
+  <section class="issue" id="v87">
     <div class="issue-head">
       <div class="issue-vol">VOL.87 / 2026·11·27</div>
       <h2 class="issue-theme">先让它会验收</h2>
