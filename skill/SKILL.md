@@ -130,13 +130,16 @@ description: >-
 
 **可选的定时自动跑**：`skill/scripts/auto_daily.py` 是给系统定时器调用的入口。
 - 每次先只跑 `feishu_inbox.py`(不花模型额度)，范围是网站最新一期的日期到今天。没有新链接就记一行日志退出；
-  有就调 `claude -p` 无人值守地按本节流程出刊并 push。重复触发是安全的：已收录的链接会被查重剔除，同一天后来补发的会并进当天那期。
+  有就先用当前配置的模型做一句话预检(模型/接口坏了会快速失败并发飞书通知，而不是干等)，通过后调 `claude -p` 写稿，
+  再另起一个独立 `claude -p` 终审，审完才 push。重复触发是安全的：已收录的链接会被查重剔除，同一天后来补发的会并进当天那期。
 - 护栏：积压超过 3 天不自动做，留给人工分批补，否则期号会乱序、质量也没人把关；index.html 有未提交改动(有人在手改)时不动；
-  同一时间只跑一个实例；Claude 只放行读写文件 + python/git/curl 命令。
+  同一时间只跑一个实例(锁文件记进程号，上一次被杀留下的死锁会自动清掉)；Claude 只放行读写文件 + python/git/curl 命令。
+- **必须隐藏运行**：用 `pythonw.exe`(无控制台)调本脚本，脚本内所有子进程也带 CREATE_NO_WINDOW。
+  真实踩坑：用 python.exe 时桌面会弹黑窗口，窗口被顺手关掉整个进程组就被杀(0xC000013A)，当天日报出不来。
 - 先等积压清完再开启定时。时间点按分享人的习惯定，比如分享人工作日 10:30 后发，就设成工作日 11:00 / 13:30 / 16:00 各一次，前面没发、后面补上。
 - Windows 示例(一个时间点一个任务)：
-  `schtasks /Create /TN "FrontierDaily-1100" /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST 11:00 /TR "<python 路径> <仓库>\skill\scripts\auto_daily.py"`
-- 日志在仓库根 `.auto_daily_logs/`(已 gitignore)。加 `--notify` 会把结果发到自己的飞书私聊(需 user 授权 `im:message.send_as_user`)。
+  `schtasks /Create /TN "FrontierDaily-1100" /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST 11:00 /TR "<pythonw 路径> <仓库>\skill\scripts\auto_daily.py --notify"`
+- 日志在仓库根 `.auto_daily_logs/`(已 gitignore)。`--notify` 把结果(含失败原因)发到自己的飞书私聊，优先用应用机器人发(实测可行、无需额外授权)。
   `--dry-run` 只看会做什么、不调 Claude。
 
 ## 铁律(容易翻车的地方)

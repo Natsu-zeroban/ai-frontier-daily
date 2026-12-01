@@ -31,6 +31,9 @@ LOG_DIR = os.path.join(ROOT, ".auto_daily_logs")
 LOCK = os.path.join(ROOT, ".auto_daily.lock")
 MAX_DAYS = 3  # 一次最多自动补几天
 SITE_URL = ""
+# 隐藏子进程窗口：定时任务用 pythonw 跑(无控制台)，子进程也不弹窗，
+# 避免桌面上出现黑窗口被顺手关掉——窗口一关整个进程组被杀(0xC000013A)，锁还留着挡住下一次
+NOWIN = 0x08000000 if os.name == "nt" else 0
 
 # 无人值守时 Claude 只能用这些工具；没列的(如 rm、任意命令)会被直接拒绝而不是卡住等确认
 ALLOWED_TOOLS = ["Read", "Edit", "Write", "Grep", "Glob", "WebFetch",
@@ -92,38 +95,62 @@ def find_claude():
 
 def run_inbox(day):
     r = subprocess.run([sys.executable, os.path.join(HERE, "feishu_inbox.py"), "--until", day],
-                       capture_output=True, cwd=ROOT)
+                       capture_output=True, cwd=ROOT, creationflags=NOWIN)
     if r.returncode != 0:
         return None, r.stderr.decode("utf-8", "replace").strip()
     return json.loads(r.stdout.decode("utf-8")), None
 
 
 def git_head():
-    r = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, cwd=ROOT)
+    r = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, cwd=ROOT, creationflags=NOWIN)
     return r.stdout.decode().strip()
+
+
+def pid_alive(pid):
+    if os.name != "nt":
+        try:
+            os.kill(pid, 0); return True
+        except OSError:
+            return False
+    import ctypes
+    h = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if h:
+        ctypes.windll.kernel32.CloseHandle(h); return True
+    return False
+
+
+def preflight(claude):
+    """真跑之前先用当前配置的模型问一句话：模型/接口换了或坏了，在这里快速失败并通知，而不是干等两小时。"""
+    try:
+        r = subprocess.run([claude, "-p", "只回复两个字：正常", "--permission-mode", "acceptEdits"],
+                           capture_output=True, cwd=ROOT, timeout=120, creationflags=NOWIN)
+        return r.returncode == 0, r.stderr.decode("utf-8", "replace")[-500:]
+    except subprocess.TimeoutExpired:
+        return False, "预检超时：120 秒没有响应"
 
 
 def run_claude(day, stage, cmd):
     try:
-        r = subprocess.run(cmd, capture_output=True, cwd=ROOT, timeout=2 * 3600)
+        r = subprocess.run(cmd, capture_output=True, cwd=ROOT, timeout=2 * 3600, creationflags=NOWIN)
     except subprocess.TimeoutExpired:
         log(day, "%s超过 2 小时被中止" % stage)
-        return False, "%s超时" % stage
+        return False, "%s超时" % stage, ""
     out = r.stdout.decode("utf-8", "replace").strip()
+    err = r.stderr.decode("utf-8", "replace").strip()
     log(day, "%s 退出码 %d，汇报：\n%s" % (stage, r.returncode, out[-3000:]))
     if r.returncode != 0:
-        log(day, "stderr：" + r.stderr.decode("utf-8", "replace")[-1500:])
-    return r.returncode == 0, out
+        log(day, "stderr：" + err[-1500:])
+    return r.returncode == 0, out, err[-800:]
 
 
 def site_url():
-    r = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, cwd=ROOT)
+    r = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, cwd=ROOT, creationflags=NOWIN)
     m = re.search(r"github\.com[:/]([^/]+)/([^/.]+)", r.stdout.decode())
     return "https://%s.github.io/%s/" % (m.group(1).lower(), m.group(2)) if m else ""
 
 
 def index_dirty():
-    r = subprocess.run(["git", "status", "--porcelain", "index.html"], capture_output=True, cwd=ROOT)
+    r = subprocess.run(["git", "status", "--porcelain", "index.html"], capture_output=True, cwd=ROOT, creationflags=NOWIN)
     return bool(r.stdout.strip())
 
 
@@ -151,8 +178,14 @@ def main():
 
     if os.path.exists(LOCK):
         age = datetime.now().timestamp() - os.path.getmtime(LOCK)
-        if age < 3 * 3600:
-            log(day, "另一次运行还没结束(锁文件 %d 分钟前创建)，跳过" % (age // 60)); sys.exit(1)
+        try:
+            old = int(open(LOCK).read().strip() or 0)
+        except ValueError:
+            old = 0
+        if old and pid_alive(old) and age < 3 * 3600:
+            log(day, "另一次运行还没结束(进程 %d，%d 分钟前启动)，跳过" % (old, age // 60)); sys.exit(1)
+        os.remove(LOCK)  # 上一次被杀/崩溃留下的死锁，清掉继续
+        log(day, "清掉了上一次运行留下的锁(进程已不在)")
     if index_dirty() and not args.dry_run:
         log(day, "index.html 有未提交改动(可能有人在手改)，这次不动，跳过"); sys.exit(1)
 
@@ -188,17 +221,29 @@ def main():
         log(day, "[dry-run] 将执行：%s -p <提示词> ... (任务文件 %s)" % (claude, task))
         os.remove(task); return
 
-    open(LOCK, "w").close()
+    okp, perr = preflight(claude)
+    if not okp:
+        msg = "预检失败：当前配置的模型/接口不可用，这次不出刊。换好模型后下一个时间点会自动重试。\n" + perr
+        log(day, msg)
+        if args.notify:
+            try: notify("AI日报定时任务：" + msg)
+            except SystemExit: pass
+        sys.exit(2)
+
+    with open(LOCK, "w") as f:
+        f.write(str(os.getpid()))
     base = git_head()
     ok = False
+    err = ""
     try:
-        ok, out = run_claude(day, "写稿", cmd)
+        ok, out, err = run_claude(day, "写稿", cmd)
         if ok and git_head() != base:
             # 终审：另起一个独立会话，不带写手的上下文
             ecmd = [claude, "-p", EDIT_PROMPT.format(base=base), "--permission-mode", "acceptEdits",
                     "--allowedTools"] + ALLOWED_TOOLS
-            ok, eout = run_claude(day, "终审", ecmd)
+            ok, eout, eerr = run_claude(day, "终审", ecmd)
             out = out + "\n— 终审 —\n" + eout
+            err = eerr or err
         elif ok:
             out += "\n(没有产生新的一期，跳过终审)"
     finally:
@@ -209,7 +254,8 @@ def main():
     n_left = sum(len(d["links"]) for d in left["days"]) if left else -1
     log(day, "处理后还剩 %d 个未收录链接(被跳过的会留在这里)" % n_left)
     if args.notify:
-        try: notify("AI日报定时更新(%s)\n%s\n还剩 %d 个未收录\n%s" % ("、".join(dates), out[-1500:], n_left, SITE_URL))
+        tail = out[-1500:] if ok else (out[-800:] + "\n失败原因：" + err)
+        try: notify("AI日报定时更新(%s)%s\n%s\n还剩 %d 个未收录\n%s" % ("、".join(dates), "" if ok else "【失败】", tail, n_left, SITE_URL))
         except SystemExit: log(day, "飞书通知发送失败(可能缺 im:message.send_as_user 权限)")
     if not ok:
         sys.exit(2)

@@ -112,7 +112,8 @@ def lark_cmd():
 def lark(args):
     env = dict(os.environ, LARKSUITE_CLI_NO_UPDATE_NOTIFIER="1", LARKSUITE_CLI_NO_SKILLS_NOTIFIER="1",
                MSYS_NO_PATHCONV="1")
-    r = subprocess.run(lark_cmd() + args, capture_output=True, env=env)
+    r = subprocess.run(lark_cmd() + args, capture_output=True, env=env,
+                       creationflags=0x08000000 if os.name == "nt" else 0)
     out = r.stdout.decode("utf-8", "replace")
     err = r.stderr.decode("utf-8", "replace")
     try:
