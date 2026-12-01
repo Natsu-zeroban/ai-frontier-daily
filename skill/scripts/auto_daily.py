@@ -21,8 +21,9 @@ auto_daily.py — 定时任务入口：查飞书收件箱群里有没有还没�
 import sys, os, io, re, json, glob, argparse, subprocess, tempfile
 from datetime import datetime, timedelta, timezone
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
-sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8")
+# pythonw 在任务计划里没有控制台，sys.stdout/stderr 是 None，直接包 buffer 会崩；没有就接到 devnull
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8") if getattr(sys.stdout, "buffer", None) else open(os.devnull, "w", encoding="utf-8")
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8") if getattr(sys.stderr, "buffer", None) else open(os.devnull, "w", encoding="utf-8")
 
 TZ = timezone(timedelta(hours=8))
 HERE = os.path.dirname(os.path.abspath(__file__))
