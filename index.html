@@ -265,7 +265,8 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-issue="v89" data-vol="vol.89"><span class="vv">VOL.89 <span class="new">最新</span></span><span class="dd">2026·12·01 · 贵的是验收</span></button>
+    <button class="tab active" data-issue="v90" data-vol="vol.90"><span class="vv">VOL.90 <span class="new">最新</span></span><span class="dd">2026·12·02 · 声音跟着画面走</span></button>
+    <button class="tab" data-issue="v89" data-vol="vol.89"><span class="vv">VOL.89</span><span class="dd">2026·12·01 · 贵的是验收</span></button>
     <button class="tab" data-issue="v88" data-vol="vol.88"><span class="vv">VOL.88</span><span class="dd">2026·11·30 · 拆掉与拆开</span></button>
     <button class="tab" data-issue="v87" data-vol="vol.87"><span class="vv">VOL.87</span><span class="dd">2026·11·27 · 先让它会验收</span></button>
     <button class="tab" data-issue="v86" data-vol="vol.86"><span class="vv">VOL.86</span><span class="dd">2026·11·26 · 对着画面干活</span></button>
@@ -356,8 +357,64 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
     <button class="tab" data-issue="v1" data-vol="vol.01"><span class="vv">VOL.01</span><span class="dd">2026·07·14 · 上手指南</span></button>
   </nav>
 
+  <!-- ==================== VOL.90 ==================== -->
+  <section class="issue active" id="v90">
+    <div class="issue-head">
+      <div class="issue-vol">VOL.90 / 2026·12·02</div>
+      <h2 class="issue-theme">声音跟着画面走</h2>
+      <p class="issue-lead">一篇个人实测：字节的新声音模型能拿视频当参考重配声音，而比模型本身更值得带走的，是文末那套声音提示词的写法。</p>
+      <div class="issue-toc">
+        <a href="#v90-1"><span class="ix">01</span><span>把视频喂给它，声音重配一遍</span><span class="cat">干货·实战</span></a>
+      </div>
+    </div>
+
+    <article class="thread" id="v90-1">
+      <div class="thread-top"><span class="thread-ix">01</span><h3>把视频喂给它，声音重配一遍</h3></div>
+      <div class="meta"><span class="tag">干货·实战</span><span class="sep">·</span>橘AI（个人实测、主观；价格自报，文末有自家产品推广）<span class="sep">·</span><a href="https://mp.weixin.qq.com/s/BF8F5DPEjKmxNdiMpfZh7w">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>AI 视频模型出的画面常常不错，自带的声音却往往干瘪，反复重新生成也解决不了。字节新发布的声音生成模型 Seed Audio 1.5 换了个路子：<b>把视频直接喂给它，它照着画面把对白、音效、配乐整条重新生成</b>，连原说话人的音色和情绪都能保留。作者拿它把中文播客翻成英文、给游戏预告片配解说、生成广播剧，声音不用再自己录或翻素材库。</div>
+
+        <div class="detail">
+          <h4 class="blk">能拿它干什么</h4>
+          <ul class="points">
+            <li><b>视频翻译，连声音一起翻。</b>把中文视频传进去，直接出英文版：不只翻文案，说话人的音色、情绪、语速都保留，反过来英翻中也行，一次最长 6 分钟。<span class="eg">比如作者把自己的四人中文播客传进去出了英文版，音色、情绪、语速都很还原；又拿黄仁勋的英文播客试英翻中，出来是他用中文讲显卡设计，语气节奏也对得上。</span></li>
+            <li><b>现成的片子，整条声音重做。</b>画面不用动，声音交给它重配。<span class="eg">比如一条视频模型 Magi 2 生成的咖啡广告，原声干瘪、没什么音乐音效：作者先让一个能看懂画面的多模态模型对着片子写好音乐、音效和台词脚本，再连视频一起交给 Seed Audio 1.5 把整条声音重配一遍；脚本换个语言，就是海外版广告。他还把自己的声音和一条游戏预告片喂进去，直接生成了自己音色的游戏解说视频。</span></li>
+            <li><b>网页动画视频，人声音效配乐一次配齐。</b>现在流行让 AI 写网页动画（HTML）做解说视频，画面由代码生成、特别好控制，但声音一直只能调普通文本转语音（TTS）。<span class="eg">比如作者让 AI 写了个 30 秒的数学解说动画（讲黎曼猜想），再用 Seed Audio 1.5 一次性生成人声解说、音效和音乐拼进去，他自己的音色被自动带上了解说腔。他的判断是：这类声音模型真正的大客户是能自主干活的 AI——AI 写画面、调它补声音，整条片子不用进录音棚。</span></li>
+            <li><b>没有画面，纯文字也能生成一整段戏。</b>一次最长 6 分钟，人声、音效、音乐一起出，想细调还能拆开来单独改；提示词里给音色加情绪描述词，说话人就带着那个情绪演。<span class="eg">比如武侠悬疑广播剧里，风雪、木门、刀剑声都有真实的远近质感；四个人分别用四川话、粤语、东北话、上海话在大排档抢买单，各说各的地道方言；十国"当地人"在十座城市说母语，懂法语、日语的朋友听完评价是几乎听不出 AI 感。</span></li>
+          </ul>
+
+          <h4 class="blk">声音提示词：当声音脚本写，别当文案写</h4>
+          <ul class="points">
+            <li><b>五块内容按顺序排，铺一条时间轴。</b>先一句定总盘（时长、语种、场景、风格），再交代角色音色（性别、年龄、嗓音质感），用参考素材就写明是参考音色还是音乐，然后写一条覆盖全长的全局段，交代铺什么底噪、配乐是主是次，最后按起止秒数分段，把同一时间里的对白、音效、配乐揉在一起写。<span class="eg">比如角色音色写成"六十岁左右的老人，男低音，嗓子哑得像砂纸"，比"一个老人"具体得多，模型才知道要什么样的声音。</span></li>
+            <li><b>只写耳朵能听见的细节。</b>别写"高级音乐"，写"稀疏钢琴加低音弦乐"；音效写清声源、动作、质感和远近。台词字数还要卡秒数：中文大约 3 秒 6 到 8 个字，不标时间轴，生成的音频很容易超时断掉。<span class="eg">比如"读到 knock, knock, knock 时清晰出现三声敲玻璃门声"——声音什么时候出现、长什么样，都写清了。</span></li>
+            <li><b>不要的声音明说，跨语种锁住音色。</b>不想要的直接写出来：无配乐、去风噪、画面文字无需朗读。做跨语言版本时写明保持同一音色，音调随语种自然起伏。</li>
+          </ul>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>同期发布的 Seed TTS 3.0</b>：传统文本转语音，不做创造性演绎，但精确稳定，适合有声书配音、给应用和 AI 助手接语音。作者自报价格 20 美元一百万字，只有语音合成工具 ElevenLabs V4 的约四分之一；支持 80 多个情绪标签，每句要什么语气都能指定。</li>
+              <li><b>价格与入口</b>：作者算账音频约一分钟一块钱；模型已上线字节的即梦，开发者可在火山引擎调用 API。</li>
+              <li><b>现成的提示词教程</b>：作者把写法和案例做成了 skill（能让 AI 直接学习的教程包），开源在 <a href="https://github.com/orange2ai/seedaudio">github.com/orange2ai/seedaudio</a>。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <div class="takeaway">
+      <div class="kk">// 本期串读</div>
+      <h3>声音跟着画面走，需求跟着耳朵写</h3>
+      <ul class="points">
+        <li>AI 视频的声音短板有了新解法：以前视频模型自带的配乐乱、音频模型看不见画面，只能拆开各配各的；现在音频模型能直接拿视频当参考，声音终于可以照着画面生成。</li>
+        <li>你给美术、程序写需求时"具体到能验收"的功夫，原样适用于声音：时间轴、音色、情绪、音效，每一项都写到能对着检查，模型才交付得出来。</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ==================== VOL.89 ==================== -->
-  <section class="issue active" id="v89">
+  <section class="issue" id="v89">
     <div class="issue-head">
       <div class="issue-vol">VOL.89 / 2026·12·01</div>
       <h2 class="issue-theme">贵的是验收</h2>
