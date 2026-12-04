@@ -265,7 +265,8 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-issue="v91" data-vol="vol.91"><span class="vv">VOL.91 <span class="new">最新</span></span><span class="dd">2026·12·03 · 问题比答案难</span></button>
+    <button class="tab active" data-issue="v92" data-vol="vol.92"><span class="vv">VOL.92 <span class="new">最新</span></span><span class="dd">2026·12·04 · 走出数据中心</span></button>
+    <button class="tab" data-issue="v91" data-vol="vol.91"><span class="vv">VOL.91</span><span class="dd">2026·12·03 · 问题比答案难</span></button>
     <button class="tab" data-issue="v90" data-vol="vol.90"><span class="vv">VOL.90</span><span class="dd">2026·12·02 · 声音跟着画面走</span></button>
     <button class="tab" data-issue="v89" data-vol="vol.89"><span class="vv">VOL.89</span><span class="dd">2026·12·01 · 贵的是验收</span></button>
     <button class="tab" data-issue="v88" data-vol="vol.88"><span class="vv">VOL.88</span><span class="dd">2026·11·30 · 拆掉与拆开</span></button>
@@ -358,8 +359,79 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
     <button class="tab" data-issue="v1" data-vol="vol.01"><span class="vv">VOL.01</span><span class="dd">2026·07·14 · 上手指南</span></button>
   </nav>
 
+  <!-- ==================== VOL.92 ==================== -->
+  <section class="issue active" id="v92">
+    <div class="issue-head">
+      <div class="issue-vol">VOL.92 / 2026·12·04</div>
+      <h2 class="issue-theme">走出数据中心</h2>
+      <p class="issue-lead">OpenAI 前首席研究官的新事业是给工厂换产线；访谈里他还论证了一个流行说法不成立：把研究全交给 AI，就会迎来技术爆炸。</p>
+      <div class="issue-toc">
+        <a href="#v92-1"><span class="ix">01</span><span>AI 再聪明，也绕不开推土机</span><span class="cat">观点·访谈</span></a>
+      </div>
+    </div>
+
+    <article class="thread" id="v92-1">
+      <div class="thread-top"><span class="thread-ix">01</span><h3>AI 再聪明，也绕不开推土机</h3></div>
+      <div class="meta"><span class="tag op">观点·访谈</span><span class="sep">·</span>Z Potentials（编译 Bob McGrew 在 No Priors 播客的访谈；嘉宾是制造业 AI 公司 Arda 的 CEO，谈自家业务的部分带产品立场）<span class="sep">·</span><a href="https://mp.weixin.qq.com/s/rR_yTmORUw15ou7jlPPLUw">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>Bob McGrew 当过 OpenAI 首席研究官，现在创业给工厂做 AI。他在这场长访谈里解释了一个很多人纳闷的现象：AI 这么强，窗外的世界怎么几乎没变？因为<b>卡住进展的往往不是聪明程度，而是实验、算力和实体设备</b>——把研究员全换成 AI，这些物理环节也不会跟着变快。</div>
+
+        <div class="detail">
+          <h4 class="blk">瓶颈不在研究员</h4>
+          <ul class="points">
+            <li><b>自动化研究员，是一次大加速，不是无限循环。</b>流行说法是：把研究工作交给 AI，AI 就能自己造出更强的 AI，越滚越快，直冲"奇点"（技术爆炸式增长的临界点）。McGrew 说这推理漏了一环：研究员不是瓶颈，实验才是。2024 年他当 OpenAI 首席研究官时，卡住团队的不是能招多少研究员，而是手头有多少 GPU（跑 AI 实验的算力芯片）、算力有没有集中在对的地方、用对的网络连起来。<span class="eg">他打比方：假如 GPU 推动新发现的效率只有理想状态的 35%，自动化能拉到 90%，这是一次大加速；可从 90% 再到 99%，差别就不大了。想再快，得去解决下一个瓶颈。</span></li>
+            <li><b>智能再便宜，也变不出推土机。</b>有人说 AI 足够聪明，几年内就能造出戴森球（包住恒星收集能量的巨型结构）。McGrew 说不如先想个简单得多的：要建大批数据中心，发现推土机不够；没关系，AI 会设计，去建一座推土机工厂；可建工厂第一步是平整土地，平整土地又需要更多推土机。一件事要做成，每个必要环节都得完成，光把数字化的环节提速，作用不大。<span class="eg">比如建房子，画图算料再快，许可照样要人批，之后还得实际施工。</span></li>
+            <li><b>模拟再准，实验还是得真跑。</b>那用计算机模拟代替实验行不行？比如把蛋白质实验的预测能力提高十倍，要做的实验只剩十分之一。他说这份加速很快会被用掉，然后再次撞上物理世界的墙——剩下的实验依然得一个个做。<span class="eg">他回忆在 OpenAI 时，常兴冲冲拿一篇论文去找首席科学家 Ilya Sutskever，讲这想法多巧妙。Ilya 耐心听完，只问一句："结果怎么样？"深度学习看着像纯数学，其实是门实验科学：想法好不好，最终得跑出来才知道。</span></li>
+          </ul>
+
+          <h4 class="blk">工厂卡在哪：产线换不动</h4>
+          <ul class="points">
+            <li><b>美国会设计，不会造。</b>iPhone 在加州设计、在中国制造，根源是劳动力成本：想在本土造得有竞争力，就得靠自动化产线（国防产品除外，政府愿意出高价）。可今天的自动化设备是为某个具体任务定制的机器，换一款产品就很难复用。<span class="eg">比如汽车工厂花几年、投两亿美元建一条高度自动化的线，接下来七年车型只做外观小改，这笔账算得过来；手机一年一换，同样的办法就摊不平成本。</span></li>
+            <li><b>不是机械臂不行，是太贵。</b>新一代 iPhone 约 75% 的零部件都变了，只有约 25% 能留给固定产线，其余靠人工组装。自动化的障碍不是机械臂拧不好螺丝、捏不住小零件——这些能力早就有。卡在钱上：机器是重资产，产品一年一换，设备就得跟着重新设计、重新制造。</li>
+            <li><b>Arda 想做的：换产线像给工人换岗一样容易。</b>人工工厂里，工人换个岗位、重新培训，一天就能上岗；自动化产线换个产品，却得重造一批设备。亚洲约有上万名制造工程师，专门设计组装流程、在新产品投产时调整或撤换产线。Arda 的目标是把这部分工作变成软件：客户上传产品设计，系统设计出自动化产线，七天内完成重新配置。</li>
+          </ul>
+
+          <h4 class="blk">封闭世界里的机器人</h4>
+          <ul class="points">
+            <li><b>先分清两种活：开放世界和封闭世界。</b>整理一间卧室是开放世界：房间陌生、物品没见过、要多步规划，所需的智能接近人的通用智能，难。组装线是封闭世界：环境可控、反复干同一件事，传统自动化就是靠这个奏效的。但封闭世界对可靠性要求反而更高。<span class="eg">比如整理卧室漏收几件衣服问题不大；组装线上，99% 甚至 99.9% 的情况都得把产品正确造出来。</span></li>
+            <li><b>老式产线像连锁装置，一半功夫在校准。</b>球滚下斜坡、撞倒铅笔、铅笔戳破气球——传统自动化就是这种一环扣一环的机关：螺母沿滑槽落进振动容器，掉进夹具被精确定位，一条完全没有视觉的机械臂也能把它抓起来，拧到同样定位好的螺栓上。改造一条这样的产线要六个月，因为工作量一半在设计机器，另一半在校准。<span class="eg">他陪 13 岁的儿子做学校的连锁装置项目，体会特别深：球必须恰好撞中铅笔。工厂里也一样，螺母偏了十分之一毫米，就落不进夹具的正确位置。</span></li>
+            <li><b>装上眼睛，就不必把每个环节校准到头发丝。</b>给机械臂加上视觉和 AI，螺母偏一点也能看见、抓起来；在手里抓歪了，还能调整动作拧到位。于是可以先自动化简单工位，再逐步啃难的。<span class="eg">比如把有弹性的部件拉伸后套过密封垫，这种活以前很难自动化。</span></li>
+            <li><b>不必等人形机器人。</b>现有工位本来就是给一个人站着操作的，很多情况两条机械臂加一个摄像头就够，有时甚至一条就够。</li>
+          </ul>
+
+          <h4 class="blk">先搭工作台，再请 AI</h4>
+          <ul class="points">
+            <li><b>制造工程师没有自己的"Cursor"。</b>程序员的代码编辑器里已经住进了 AI 助手（比如 Cursor），制造工程师却没有这样的工作台，流程知识散落在各处文档里。Arda 先补地基：把制造流程整理成 AI 能读懂的结构化信息，配上协作和版本管理，再往上加 AI。<span class="eg">比如他们和国防制造商 Anduril 合作，把整架 Fury 飞机的制造流程整理成 AI 能处理的信息——知识不再散落于上百份文档，AI 才真正使得上劲。</span></li>
+            <li><b>第一位用户：几天的活，90 分钟做完。</b>Anduril 一位资深制造工程师要为一个部件做虚拟制造验证（先在软件里模拟能不能按设计造出来），以前通常要几天，用他们的软件 90 分钟完成。秘诀不全是软件：产品负责人就坐在这位工程师旁边，哪一步不顺当场记下来，两周后问题全部修掉。</li>
+            <li><b>大模型当调度，专用工具干具体活。</b>Arda 不自己训大模型：理解制造流程、设计产线，前沿通用模型已经能干；具体到运动规划、检查 CAD 设计图（产品的工程图纸），他们写专门的算法和工具，让大模型负责协调调用。<span class="eg">比如某个工序需要极高的灵巧度，可以调用最强的通用模型；但它要是跑得慢，就没必要所有工序都用它。</span></li>
+          </ul>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>深度用户共创，不是派人填坑</b>：他们管这叫 FDE（前线部署工程师）——工程师坐到客户旁边，哪步不顺当场记、尽快修，先陪少数愿意忍受早期产品毛病的深度用户把产品磨好。关键是把发现的问题和修法做成产品能力；一直靠人现场填同样的坑，公司就长不大。</li>
+              <li><b>机器人为什么突然行了</b>：老难题是训练数据太少，请人远程操作机器人采数据，又贵又有限。新一代通用模型换了路子——先从互联网视频这类真实世界数据里学会"世界怎么运转"，再拿少量机器人数据微调（针对具体任务再训练）。按他的判断，机器人数据只占小头，能力不是凭空冒出来的。</li>
+              <li><b>两年解魔方，换来不敢轻信机械手</b>：他加入 OpenAI 时进的机器人团队，花两年让一只仿人机械手学会解魔方，最终成功了。但那段经历让他再也无法轻易相信机械手——要让它真正做成一件事，实在太难。</li>
+              <li><b>从工厂到星空</b>：他引 Anthropic CEO Dario Amodei 的说法"数据中心里的天才国度"——天才们被困在机房里，只能收发邮件。智能变便宜后，配套的是感知和行动：未来十年，无人机、人行道上的机器人等各种设备会接入云端由 AI 控制，形态各异，不必都是人形；再往后，会出现能帮建造其他工厂的工厂。聊到为什么没见过外星文明，他猜能高效扩张的文明会派自我复制的探针以接近光速扩散，我们只有在它抵达前不久才看得见——他希望人类自己成为那道浪潮，而不是留在地球上看 AI 生成的视频。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <div class="takeaway">
+      <div class="kk">// 本期串读</div>
+      <h3>提速之前，先问瓶颈搬没搬家</h3>
+      <ul class="points">
+        <li>AI 让"想出来"越来越便宜，卡点就挪到"试出来"和"造出来"：研究卡在实验和算力，工厂卡在换线和校准。看一个 AI 项目靠不靠谱，先问它绕开自己的物理瓶颈了吗，还是只把本来便宜的那环又提速了一遍。</li>
+        <li>给自己团队上 AI 工具，可以照 Arda 的顺序来：先把散在文档里的流程整理成 AI 读得懂的结构，再让通用大模型当调度、专用工具干具体活；先陪一两个深度用户把毛病修完，再推广给所有人。</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ==================== VOL.91 ==================== -->
-  <section class="issue active" id="v91">
+  <section class="issue" id="v91">
     <div class="issue-head">
       <div class="issue-vol">VOL.91 / 2026·12·03</div>
       <h2 class="issue-theme">问题比答案难</h2>
