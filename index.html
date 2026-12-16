@@ -265,7 +265,8 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-issue="v99" data-vol="vol.99"><span class="vv">VOL.99 <span class="new">最新</span></span><span class="dd">2026·12·15 · 记完还要做梦</span></button>
+    <button class="tab active" data-issue="v100" data-vol="vol.100"><span class="vv">VOL.100 <span class="new">最新</span></span><span class="dd">2026·12·16 · 说不清，就演一遍</span></button>
+    <button class="tab" data-issue="v99" data-vol="vol.99"><span class="vv">VOL.99</span><span class="dd">2026·12·15 · 记完还要做梦</span></button>
     <button class="tab" data-issue="v98" data-vol="vol.98"><span class="vv">VOL.98</span><span class="dd">2026·12·14 · 做完不等于做对</span></button>
     <button class="tab" data-issue="v97" data-vol="vol.97"><span class="vv">VOL.97</span><span class="dd">2026·12·11 · 把关赶在前头</span></button>
     <button class="tab" data-issue="v96" data-vol="vol.96"><span class="vv">VOL.96</span><span class="dd">2026·12·10 · 改哪里，留哪里</span></button>
@@ -366,8 +367,82 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
     <button class="tab" data-issue="v1" data-vol="vol.01"><span class="vv">VOL.01</span><span class="dd">2026·07·14 · 上手指南</span></button>
   </nav>
 
+  <!-- ==================== VOL.100 ==================== -->
+  <section class="issue active" id="v100">
+    <div class="issue-head">
+      <div class="issue-vol">VOL.100 / 2026·12·16</div>
+      <h2 class="issue-theme">说不清，就演一遍</h2>
+      <p class="issue-lead">公众号作者卡兹克的团队试了几天 OpenAI 的模型 GPT-6.3 Astra，整理出五种玩法，比如给乒乓球比赛配上讲解、从撕碎的纸条拼回一张纸、在桌上空弹一段钢琴让 AI 配上琴声。</p>
+      <div class="issue-toc">
+        <a href="#v100-1"><span class="ix">01</span><span>把视频和声音直接交给 GPT 的五种玩法</span><span class="cat">干货·玩法</span></a>
+      </div>
+    </div>
+
+    <article class="thread" id="v100-1">
+      <div class="thread-top"><span class="thread-ix">01</span><h3>把视频和声音直接交给 GPT 的五种玩法</h3></div>
+      <div class="meta"><span class="tag">干货·玩法</span><span class="sep">·</span>数字生命卡兹克（作者 tashi、卡兹克；团队上手实测，评价偏主观）<span class="sep">·</span><a href="https://mp.weixin.qq.com/s/R4OlnD1vV3ZhqfVGsX_7QQ">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>OpenAI 的模型 GPT-6.3 Astra 这次能直接看懂视频、听懂声音。有些要求用文字很难写清楚，现在可以拍下来给 AI 看。主播 xQc 用 AI 做游戏时想给角色加一个翻滚动作，干脆自己站起来在地上滚了两圈，把视频发给 AI，AI 看懂了，给角色加上了翻滚。这篇讲的五种玩法都是同一个思路：<b>不只靠文字描述，而是把视频或声音直接交给 AI</b>。</div>
+
+        <div class="detail">
+          <h4 class="blk">玩法一：只看动作，猜出没露出来的内容</h4>
+          <ul class="points">
+            <li><b>只拍到手和笔，猜出画的是什么。</b>把画画的过程拍成视频发给 GPT，全程不拍纸面，只露出手和笔杆的上半截。<span class="eg">GPT 照着动作画出了一幅图：一只歪歪扭扭的青蛙。和他们真正画的那张相比，还原得很像。换成一位学过画画的同事，用七分多钟画了一个穿女仆装的二次元少女，线条复杂了很多。GPT 没能还原每一笔的位置，但看出了大眼睛、长睫毛、刘海、荷叶边的头饰和领口、蝴蝶结这些特征。</span></li>
+            <li><b>在空中写字，也认得出来。</b>拿一支笔在空中写字，拍成视频发给 GPT。<span class="eg">拍的人不想露脸，视频的角度有些偏，笔画在画面里叠在了一起。GPT 还是认出了所有的字，还把每个字的笔迹走向画了出来。</span></li>
+            <li><b>撕碎的纸，能拼回一张。</b>把写好字的纸撕碎摆在桌上，拍张照片发给 GPT，它猜出了上面写的内容。<span class="eg">同事又打印了一份奥特曼的简历，用碎纸机碎成细条。为了让纸条不互相叠压、有字的一面都朝上，他花了半个小时逐条翻好，再拍照让 GPT 在不联网搜索的情况下还原。GPT 把每条碎片的位置排好，分组试着拼，用了 41 分钟拼出一张完整的图。结果不是百分之百还原，但大部分内容都在。作者因此建议，真是机密信息，烧掉才最稳妥。</span></li>
+          </ul>
+
+          <h4 class="blk">玩法二：给视频配上讲解</h4>
+          <ul class="points">
+            <li><b>看不懂的比赛，让它讲明白。</b><span class="eg">作者看乒乓球时，只知道这个球打得好，看不出脚步、重心的转移、击球点的变化这些门道。他把巴黎奥运会乒乓球男单四分之一决赛樊振东对张本智和的官方视频链接发给 GPT，让它给决胜局最后五分配上解说和画面上的提示。两轮对话之后，GPT 交回一段视频：旁白、字幕、帮助理解的画面加工和转场，都是它照着原视频自己做的，战术讲解和球的路线也抓得准确。作者觉得唯一不足的是，配音有些地方不够稳定。</span></li>
+            <li><b>电影里的镜头安排，它也能讲清楚。</b>这种分析行话叫"拉片"，意思是逐个镜头研究导演怎样把故事讲出来，比如为什么在这里切镜头，为什么用这个景别，也就是镜头里的人要拍多大。<span class="eg">作者把周星驰《喜剧之王》里一段自己喜欢的经典片段交给 GPT，它同样直接交回一段视频，而不是一大段标着时间点的文字。比如其中一个镜头：镜头仰着移动拍张柏芝，画外传来一声"喂"，张柏芝转头，镜头的焦点转到远处窗边的周星驰。GPT 能讲清这样安排的好处：观众一下子就明白人物各站在哪里，故事也接得顺，从开头周星驰穿着背心，到这一刻他已经换好衣服、冲到了窗边。</span></li>
+          </ul>
+
+          <h4 class="blk">玩法三：让 AI 重新剪视频</h4>
+          <ul class="points">
+            <li><b>自动加上情绪字幕。</b><span class="eg">作者用的是综艺节目《后会友期》的一段经典片段。画面里每个人当时的状态和情绪，由 GPT 自己分析，再用花字（叠在画面上的装饰文字）标出来；画面下方的面板也是 GPT 做的。按作者的说法，人物的情绪和内心想法基本都判断对了。</span></li>
+            <li><b>用同一个配乐的视频，剪出一条合集。</b><span class="eg">作者收藏了很多用《孤勇者》做背景音乐的剪辑视频。他让 GPT 自己上网找出所有用这首歌做背景音乐的视频，剪一条合集。GPT 搜索、筛选之后，用了 B 站 32 条原创剪辑里的 104 个片段，混剪成一条视频。挑选片段、剪辑、跟着音乐节奏切换画面，都是 GPT 自己做的。作者让它给每个片段都标上出处。</span></li>
+          </ul>
+
+          <h4 class="blk">玩法四：把一首曲子拆开讲</h4>
+          <ul class="points">
+            <li><b>合奏里的每种乐器，分别标出来。</b><span class="eg">作者把坂本龙一《圣诞快乐，劳伦斯先生》一场合奏的演出视频发给 GPT，让它拆开各个声部，给出每一部分的乐谱。声部就是合奏里每种乐器各自负责的那一份。GPT 直接在视频画面上做了标注，能看到此刻是哪些乐器在演奏，画面下方还配有讲解。</span></li>
+            <li><b>嘴上的节奏也能拆。</b><span class="eg">把一段 Beatbox（不用乐器，只靠嘴发出鼓点和音效）的视频交给 GPT，它把嘴部动作逐一拆了出来。作者跟着试了试，觉得很难。</span></li>
+          </ul>
+
+          <h4 class="blk">玩法五：你演示，AI 配上声音</h4>
+          <ul class="points">
+            <li><b>在桌上空弹，它配上钢琴声。</b>提示词可以这样写：<span class="eg">"请根据这段我在桌面上模拟弹奏施坦威钢琴的视频，识别出我弹奏的是哪首曲子，并为视频配上与手指动作同步的钢琴声和伴奏。"按作者的说法，配得很精准，最后不小心弹错的一个音，GPT 也照着配了上去。换成空气吉他也可以。</span></li>
+            <li><b>给人声修音、配上伴奏。</b><span class="eg">GPT 可以给一段人声调准音，加上和声、混响和伴奏，还能告诉你怎样唱得更准，安排对应的声乐练习。处理之后，仍然听得出是本人原来的声音。原来唱到中途卡了一下，处理后变得顺畅。它还给了结尾不同的两遍，一遍用高音收尾，一遍降调收尾，并配有跟着唱的教程。</span></li>
+            <li><b>哼一段调子，让它编曲、填词。</b><span class="eg">团队里的一位小伙伴随手哼了一段，录得也不算清晰，勉强有个调。除了歌声是用开源项目 DiffSinger（用来合成歌声的工具）合成的，其余都由 GPT 完成。作者觉得成品效果并不好，不过这种玩法很有意思：换成一个会音乐的人来哼，就能很快做出一版小样，用来参考、找灵感。</span></li>
+          </ul>
+
+          <blockquote>作者在结尾写道：<b>"语言是人类最伟大的发明之一，但语言本身，也是一种有损压缩。"</b>意思是，话一旦说出来，总会丢掉一部分细节。画家落笔时的直觉、琴手指尖的分寸、舞者身体里的记忆，都很难用词准确描述，一向靠人示范、人模仿来传授。</blockquote>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>别人试出的两个例子</b>：有人让 GPT 看视频里人物眼睛的倒影，推断这个人正在看什么内容。一位练了 22 年吉他的网友，一直想学会吉米·亨德里克斯演奏的《Little Wing》，多年来对着视频一帧一帧地看，到处找谱。把视频交给 GPT 后，它直接给出了带指法指导的吉他谱。作者的评价是，这是这位网友见过的关于这首歌最好的教程。</li>
+              <li><b>实际效果</b>：各处玩法的演示视频和对比图都附在原文里。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <div class="takeaway">
+      <div class="kk">// 本期串读</div>
+      <h3>演示也是一种提示词</h3>
+      <ul class="points">
+        <li>文字说不清的要求，可以换成演示：把动作拍成视频，把调子哼出来，直接交给 AI。</li>
+        <li>机密文件不要只撕碎了事。这篇文章里，手撕的纸条和碎纸机碎出的细条，GPT 都还原出了内容，作者的建议是真机密就烧掉。</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ==================== VOL.99 ==================== -->
-  <section class="issue active" id="v99">
+  <section class="issue" id="v99">
     <div class="issue-head">
       <div class="issue-vol">VOL.99 / 2026·12·15</div>
       <h2 class="issue-theme">记完还要做梦</h2>
