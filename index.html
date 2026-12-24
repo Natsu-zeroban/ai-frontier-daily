@@ -265,7 +265,8 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-issue="v104" data-vol="vol.104"><span class="vv">VOL.104 <span class="new">最新</span></span><span class="dd">2026·12·22 · 不写代码的工程师</span></button>
+    <button class="tab active" data-issue="v105" data-vol="vol.105"><span class="vv">VOL.105 <span class="new">最新</span></span><span class="dd">2026·12·23 · AI 越能干，人越要懂行</span></button>
+    <button class="tab" data-issue="v104" data-vol="vol.104"><span class="vv">VOL.104</span><span class="dd">2026·12·22 · 不写代码的工程师</span></button>
     <button class="tab" data-issue="v103" data-vol="vol.103"><span class="vv">VOL.103</span><span class="dd">2026·12·21 · 你活在 AI 的哪一年</span></button>
     <button class="tab" data-issue="v102" data-vol="vol.102"><span class="vv">VOL.102</span><span class="dd">2026·12·18 · 先备好，再生成</span></button>
     <button class="tab" data-issue="v101" data-vol="vol.101"><span class="vv">VOL.101</span><span class="dd">2026·12·17 · 趁年底多睡会儿</span></button>
@@ -371,8 +372,123 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
     <button class="tab" data-issue="v1" data-vol="vol.01"><span class="vv">VOL.01</span><span class="dd">2026·07·14 · 上手指南</span></button>
   </nav>
 
+  <!-- ==================== VOL.105 ==================== -->
+  <section class="issue active" id="v105">
+    <div class="issue-head">
+      <div class="issue-vol">VOL.105 / 2026·12·23</div>
+      <h2 class="issue-theme">AI 越能干，人越要懂行</h2>
+      <p class="issue-lead">这一期的两篇，一篇是一份新模型的试用评测，另一篇是一个用 AI 来学习的方法。放在一起看，它们说的是同一件事：AI 已经能做出好东西，但要看出它哪里做得不对、自己还缺什么，仍然要靠人懂行。</p>
+      <div class="issue-toc">
+        <a href="#v105-1"><span class="ix">01</span><span>AI 做出了惊艳的游戏，解释却不能全信</span><span class="cat">干货·测评</span></a>
+        <a href="#v105-2"><span class="ix">02</span><span>让 AI 每天讲一件你不知道的事</span><span class="cat">干货·教程</span></a>
+      </div>
+    </div>
+
+    <article class="thread" id="v105-1">
+      <div class="thread-top"><span class="thread-ix">01</span><h3>AI 做出了惊艳的游戏，解释却不能全信</h3></div>
+      <div class="meta"><span class="tag">干货·测评</span><span class="sep">·</span>晚点再听LaterCast（整理 Matthew Berman 发布在 YouTube 上的评测视频；个人实测、主观，视频里引用的评分来自模型厂商 Anthropic）<span class="sep">·</span><a href="https://mp.weixin.qq.com/s/ayaD79UWhDh_afpm-kxA0A">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>Matthew Berman 把自己试用 AI 公司 Anthropic 新模型 Claude Opus 5.6 的过程做成了视频，发在 YouTube 上，说这个模型既"最有能力"，又"用起来最令人困惑"。让它从零做游戏，提几次要求就能得到一个让他愿意接着玩下去的作品。让它在自己的现成软件里干活，它却会给出听起来很肯定、实际上是错的解释。<b>能做出东西，不等于它说的话可以照单全收</b>。</div>
+
+        <div class="detail">
+          <h4 class="blk">从零做游戏：提几次要求，就能玩</h4>
+          <ul class="points">
+            <li><b>一款三对三的街头篮球游戏。</b>他想重温游戏《NBA Street》里的三对三街头篮球，就让 AI 照着这个思路做一个。<span class="eg">做出来的游戏叫 Rimlight，有角色选择、特殊技能和多个不同的球场，支持多人一起玩，也支持手柄。泳池被改成了球场，角色一边比赛一边互相调侃，每座球场还能切换白天和夜晚。他在浏览器里实际玩过，说运行起来每秒 60 帧，几乎没有卡顿。</span></li>
+            <li><b>玩法太复杂，就让它改简单。</b><span class="eg">另一款游戏 Moonslam 也是三对三，每个角色有自己的能力。玩家既要打败对手，也要争夺月亮形状的目标，躲进草丛还能隐身。第一版的玩法过于复杂，他没有拿来就用，又调整了两轮，才简化成展示时的样子，前后一共提了三次要求。他最看重的是，画面风格、角色、操作和游戏目标，模型能一并做出来，而不是只补上其中一块。</span></li>
+          </ul>
+
+          <h4 class="blk">在现成的项目里干活：解释听着肯定，其实是错的</h4>
+          <ul class="points">
+            <li><b>一个说错的细节，要过几轮对话才改正。</b><span class="eg">他让 Opus 5.6 在自己的 AI 视频编辑器 Scarlet 里干活。有一段对话里，模型先说，程序员存放代码的网站 GitHub 上的检查，会顺带生成 Windows 版的安装包。几轮对话之后它才改口：这一步一般要到发布时才做。这时他已经按前一种说法安排了测试。如果安装包根本没有生成，出了问题也不会被普通的检查发现。</span></li>
+            <li><b>很多时候，要人先追问一句"确定吗"。</b><span class="eg">还有一次，模型把画面黑闪的问题说得太严重，进一步检查之后才承认。它还夸大了 Claude Code 和 Codex 的差别，这两个都是 AI 编程工具。他的不满是，很多时候要由他自己先起疑，追问一句"确定吗"，模型才重新检查，承认前面的说法不准确。</span></li>
+            <li><b>为什么要当回事。</b><span class="eg">模型对现有项目的解释，会影响人接下来的安排：该运行哪些检查，到哪个阶段再验收，要不要继续按这个判断做下去。解释错了，后面的安排也会跟着错。</span></li>
+          </ul>
+
+          <h4 class="blk">一边等人确认，一边自己找新活</h4>
+          <ul class="points">
+            <li><b>说好去干活，却停在半路等回答。</b><span class="eg">模型常常反复向他确认。他布置下任务，转身去做别的事，回来看时，工作还停在原地，等他回一句话。有一次，他在另一个对话里已经说过"直接做"，模型仍然停下来问：这次要花大约 110 美元，还会发布一个新版本，要不要继续。它还反复向他要 GitHub 的授权信息。</span></li>
+            <li><b>新问题越找越多，忘了原本要做什么。</b><span class="eg">另一些时候，它又主动过头。处理视频编辑器时，它发现了导入照片的数据问题、暂停或拖动视频时轻微的偏色等好几个毛病。每一个单独看都值得修，他也常常答应继续处理。但新的问题不断冒出来，几轮之后，他反而要问模型：这段对话最初是要做什么。他承认，这种偏离也有他自己的一份。</span></li>
+          </ul>
+
+          <h4 class="blk">想让它快点做完，就给它一个截止时间</h4>
+          <ul class="points">
+            <li><b>想得再久，也不一定出结果。</b><span class="eg">AI 的"思考强度"是可以调的，调得越高，模型在动手前想得越久。他发现，即使调到较低或中等档，一些简单的请求也常常要等 10 到 15 分钟。调到最高档时，模型不停地消耗使用额度，一直在工作，却迟迟拿不出能用的结果。</span></li>
+            <li><b>定下几点前必须完成，它就收敛了。</b><span class="eg">最后他直接加了一条要求：今天下午五点前必须完成。这一次，模型重新列出要做的事，估计四点四十五分能做完，并且把范围缩小到这几件事上。他的体会是，模型并不缺完成工作的能力，缺的是一个明确的结束条件。说清楚什么时候交付、交付哪些内容，比继续提高思考强度更有效。</span></li>
+          </ul>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>和其他模型比</b>：他认为 OpenAI 的 GPT-6.3 Astra 回答更直接、简洁，谷歌的 Gemini 4 Neon 更轻松易用。Opus 5.6 有时默认他懂一些技术背景，一口气抛出很多细节，却不说明这些细节和手头的任务有什么关系。他得重读回答，或者要求它换个说法，再判断结论能不能信。日常使用，他最后仍然推荐 GPT-6.3 Astra。</li>
+              <li><b>评分确实提高了</b>：视频里引用了 Anthropic 公布的数字。比如一项限时 10 分钟的任务，上一代的 Opus 5.5 没有完成，Opus 5.6 五次里完成了三次。两代的常规价格相同，Opus 5.6 另有两倍价格的快速模式。这些数字变化很快，看趋势就好，别当成定论。</li>
+              <li><b>它也有细心的时候</b>：他让笔记本电脑通宵执行任务，睡前用手机查看进度，模型提醒他电脑没有插电，剩余的电量撑不到任务结束。他插上电源，避免了一次中断。</li>
+              <li><b>另外两个演示</b>：Ironfield 用长枪碎裂和碰撞的动画，表现骑士比武时的重量感。Pale Hour 靠随身摄像机一样的画面晃动，做出接近实拍的射击环境。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <article class="thread" id="v105-2">
+      <div class="thread-top"><span class="thread-ix">02</span><h3>让 AI 每天讲一件你不知道的事</h3></div>
+      <div class="meta"><span class="tag">干货·教程</span><span class="sep">·</span>数字生命卡兹克（作者卡兹克、可达；个人使用经验）<span class="sep">·</span><a href="https://mp.weixin.qq.com/s/afNjkHJ3AQbKXQ2EzngMvw">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>用 AI 做自己不熟悉的事，常会卡在一个地方：你知道结果不够好，却说不清差在哪里，也不知道该问什么。公众号作者卡兹克的办法是让 AI 来出题：让最了解他的那个 AI 每天写一篇短文，讲一件他不知道、但稍加引导就能学会的事，他已经连续用了 20 天。<b>过去是用 AI 寻找答案，这个办法是用它帮自己寻找问题</b>。文中有一段可以直接复制的提示词，也就是写给 AI 的指令。</div>
+
+        <div class="detail">
+          <h4 class="blk">不知道自己缺什么，就想不到去问</h4>
+          <ul class="points">
+            <li><b>不知道的东西，分两种。</b>一种是自己知道不懂的，另一种是自己根本不知道它存在的。<span class="eg">比如不会用 Git。Git 是程序员用来记录代码每一次改动的工具，知道了有这样东西，花几分钟就能让 AI 讲明白。可是在此之前，人连问都想不到要问。一个人能提出什么样的问题，取决于他已经知道多少。</span></li>
+            <li><b>一位游戏主播就这样被卡住过。</b><span class="eg">国外主播 xQc 直播用 AI 做游戏。起初他连 Git 是什么都不知道，有什么要求就直接告诉 AI，做不好就让它接着改。等他对游戏的要求越来越高，发现有些地方不管怎么描述，AI 做出来的都和他想象的有差距。后来，两家 AI 公司的工程师先后来到他的直播间，教他怎样更好地使用 AI。他感叹，自己得再去读点书了。</span></li>
+          </ul>
+
+          <h4 class="blk">只学跳一跳够得着的</h4>
+          <ul class="points">
+            <li><b>太难的知识，讲了也听不懂。</b><span class="eg">这个办法借鉴了万维钢的一次分享：他让 AI 模型 Claude 每天给自己写一篇文章，讲一些 AI 觉得他可能不知道的事。卡兹克照着用，发现了一个问题：AI 想找出他不知道的事，实在太容易了。比如给他讲一个前沿数学领域的定理，他确实没听说过，但听完连这个定理想解决什么问题都没弄明白。不知道的东西很多，并不是都适合现阶段的自己去学。</span></li>
+            <li><b>所以要限定难度。</b><span class="eg">他借用了心理学里的一个观点，叫"最近发展区"：一道题，你自己怎么都解不出来，但老师稍一点拨，你就能自己做出来，这样的题正适合你学。他在提示词里要求，AI 推荐的知识都落在这个范围里：有一定的挑战性，但经过引导和自己想一想，确实能学明白。</span></li>
+          </ul>
+
+          <h4 class="blk">提示词里还有三条额外要求</h4>
+          <ul class="points">
+            <li><b>讲完要出题。</b><span class="eg">每天的文章最后，AI 要根据刚讲的内容提出三个有明确答案的问题，检验自己是不是真的理解了核心原理。</span></li>
+            <li><b>要附上能核实的参考资料。</b><span class="eg">文章里的关键知识和观点，都要附上真实、可以核实的参考来源和链接。遇到特别感兴趣的内容，可以顺着这些资料继续往下查。</span></li>
+            <li><b>讲过的不再讲。</b><span class="eg">提示词要求 AI 参考以往的学习记录，避免重复推荐已经讲过的内容。</span></li>
+          </ul>
+
+          <h4 class="blk">怎么用</h4>
+          <ul class="points">
+            <li><b>交给最了解你的那个 AI。</b><span class="eg">每个人的"最近发展区"都不一样，所以要选有记忆功能、平时和你聊得最多的那个 AI。记忆功能让 AI 记住以往聊过的内容。他用的是 ChatGPT，并提醒要在设置里打开记忆功能，AI 才能结合对他的了解，挑出适合他当前水平的知识。Claude、Gemini，以及国内的 WorkBuddy、豆包等也都可以用，前提是它们有记忆功能。</span></li>
+            <li><b>把提示词发给它，它会每天按时推送。</b><span class="eg">以 ChatGPT 网页版为例，把提示词复制过去发送，它会建一个定时任务，每天早上往这个对话里发一篇新文章。推送的时间可以调整。</span></li>
+            <li><b>一个例子：十二平均律。</b><span class="eg">前一周，他和 AI 聊过不少乐谱上的事。第二天收到的文章，讲的就是一种给乐器调音的方法，叫十二平均律：明朝的朱载堉怎样用算盘研究音乐，用数学解决古代调音的难题，以及为什么四百多年后的今天，调音还在用这个原理。他说，自己以前在音乐上只关心怎么扒谱、怎么编曲，没有留意过乐理背后的数学。</span></li>
+          </ul>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>提示词的全文在原文里</b>：可以直接复制使用。文中还附了两种换形式的写法，一种让 AI 把当天的知识做成科普视频，一种让它做成能交互的网页。</li>
+              <li><b>看不进文字，可以换个形式</b>：有些知识比较抽象，用画面、动画或者能动手操作的方式来讲，更容易理解。比如十二平均律，可以让 AI 做成一个能交互的网页，自己弹琴键、听不同的音程，再动手试试不同调音方式的区别。他们团队里负责运营的同事喜欢看纸质的，每天让 AI 把学到的知识画成连环画，自动打印出来，上班时取来，像读报纸一样看一会儿。</li>
+              <li><b>它还能帮人发现新的兴趣</b>：卡兹克的同事认为，这样学习能在一定程度上打破"信息茧房"，也就是人被自己感兴趣的内容包住，接触不到别的东西。平台的推荐算法只推送你已经感兴趣的内容，你没听说过的东西，既不会被推过来，你也不会主动去搜。过去的个性化推荐，是在满足已有的兴趣；让 AI 每天讲一件新的事，可以帮人发现还没形成的兴趣。</li>
+              <li><b>学到的知识，很多可能用不上</b>：他坦言这一点。但弄明白一件过去完全不懂的事，那一刻的快乐和成就感是实实在在的，而且会让人开始期待，明天又能学到什么。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <div class="takeaway">
+      <div class="kk">// 本期串读</div>
+      <h3>AI 做完以后，自己也要看得懂</h3>
+      <ul class="points">
+        <li>让 AI 做完一样东西，先别急着相信它的解释。可以像 Berman 那样追问一句"确定吗"，让它再检查一遍。它说的内容看不懂时，先要求它换个说法讲明白，再决定信不信。</li>
+        <li>自己不懂的地方，可以让 AI 每天讲一点。卡兹克的提示词是个现成的起点，可以照着用，也可以按自己的情况改一改。</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ==================== VOL.104 ==================== -->
-  <section class="issue active" id="v104">
+  <section class="issue" id="v104">
     <div class="issue-head">
       <div class="issue-vol">VOL.104 / 2026·12·22</div>
       <h2 class="issue-theme">不写代码的工程师</h2>
