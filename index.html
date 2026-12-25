@@ -265,7 +265,8 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-issue="v106" data-vol="vol.106"><span class="vv">VOL.106 <span class="new">最新</span></span><span class="dd">2026·12·24 · 快，还要让人放心</span></button>
+    <button class="tab active" data-issue="v107" data-vol="vol.107"><span class="vv">VOL.107 <span class="new">最新</span></span><span class="dd">2026·12·25 · 为更强的 AI 做打算</span></button>
+    <button class="tab" data-issue="v106" data-vol="vol.106"><span class="vv">VOL.106</span><span class="dd">2026·12·24 · 快，还要让人放心</span></button>
     <button class="tab" data-issue="v105" data-vol="vol.105"><span class="vv">VOL.105</span><span class="dd">2026·12·23 · AI 越能干，人越要懂行</span></button>
     <button class="tab" data-issue="v104" data-vol="vol.104"><span class="vv">VOL.104</span><span class="dd">2026·12·22 · 不写代码的工程师</span></button>
     <button class="tab" data-issue="v103" data-vol="vol.103"><span class="vv">VOL.103</span><span class="dd">2026·12·21 · 你活在 AI 的哪一年</span></button>
@@ -373,8 +374,125 @@ footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); fo
     <button class="tab" data-issue="v1" data-vol="vol.01"><span class="vv">VOL.01</span><span class="dd">2026·07·14 · 上手指南</span></button>
   </nav>
 
+  <!-- ==================== VOL.107 ==================== -->
+  <section class="issue active" id="v107">
+    <div class="issue-head">
+      <div class="issue-vol">VOL.107 / 2026·12·25</div>
+      <h2 class="issue-theme">为更强的 AI 做打算</h2>
+      <p class="issue-lead">这一期两篇的内容都出自 AI 公司 Anthropic 的人，讲的也是同一件事：AI 还在快速变强，用法和打算都要跟着变。一篇是编程工具 Claude Code 的开发者写的，讲他这一年怎样改变了自己用 AI 的方式。另一篇是这家公司两位负责人的一场对话，他们建议做产品时，按三到六个月后更强的 AI 来设计。</p>
+      <div class="issue-toc">
+        <a href="#v107-1"><span class="ix">01</span><span>做出 Claude Code 的人，把活越交越大</span><span class="cat">干货·方法</span></a>
+        <a href="#v107-2"><span class="ix">02</span><span>做 AI 产品，要往前看三到六个月</span><span class="cat">干货·访谈</span></a>
+      </div>
+    </div>
+
+    <article class="thread" id="v107-1">
+      <div class="thread-top"><span class="thread-ix">01</span><h3>做出 Claude Code 的人，把活越交越大</h3></div>
+      <div class="meta"><span class="tag">干货·方法</span><span class="sep">·</span>宝玉AI（翻译 Boris Cherny 发布在 X 上的一组帖子；他是 Claude Code 的开发者，讲的是自己使用自家产品的经验，带产品立场）<span class="sep">·</span><a href="https://mp.weixin.qq.com/s/3lI6mjgj6-_pfYuHBbsguA">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>Claude Code 是 AI 公司 Anthropic 出的编程工具：人说出想要什么，由 AI 模型 Claude 动手写程序。开发这款工具的 Boris Cherny 在社交平台 X 上发了一组帖子，讲自己现在的用法，说和一年前相比已经完全不同。他的体会是，AI 每隔一两个月就会聪明一截，<b>交给它的任务也应该跟着放大</b>。交给它任务时，他也改为只说清目标，不把每一步都规定死。</div>
+
+        <div class="detail">
+          <h4 class="blk">交给 AI 的活，可以放大一个量级</h4>
+          <ul class="points">
+            <li><b>说清目标，但别把步骤规定得太细。</b><span class="eg">用旧的模型时，必须把每件事一步步交代清楚，还要盯着进度。Boris 说，现在可以像给同事布置任务一样，只给一个高层次的目标。文章用同一个任务对比了两条写给 AI 的指令，任务是修复"偶发失败的测试"，也就是大部分时候能通过、偶尔会报错的自动检查。写得不好的一条，把做法全规定死了：每个测试各跑 5 遍，把结果记进一个文件，再另起一个 AI 逐条检查，最后把清单发给本人，由本人决定修哪些。写得好的那条只有一句话："从根因上修掉所有偶发失败的测试。用 CI 里的数据把它们找出来，查彻底一点，每周做一次。"CI 是程序员每次改动程序后自动运行的一套检查。</span></li>
+            <li><b>把想做的事，放大一个量级再交给它。</b><span class="eg">他认为这是很多人最容易踩的坑：用 AI 的方式，还停留在刚接触它的时候。他举了三组对比。别只让它修一个测试，让它把所有测试都修好，并且一直保持不出错。别只让它修一个程序错误，让它盯着待修的问题清单，把每个问题逐个修好并验证。别只让它写系统里的一小块，让它直接设计和搭建整套系统，只在关键的设计决定上请人把关。如果它现在还做不好，过一两个月再试一次，很可能会有惊喜。</span></li>
+          </ul>
+
+          <h4 class="blk">让 AI 自己检查自己的成果</h4>
+          <ul class="points">
+            <li><b>给它一个能自己验收的办法。</b><span class="eg">Boris 说，这是唯一一条一年前和今天同样管用的经验。要让 AI 能从头到尾测试自己做出的东西，比如在模拟的手机上试运行，在网页里到处点击，或者把做好的程序启动起来看效果。只要它能自己验收，质量就会好一大截：它会自己找出程序错误，试各种极端情况，还能修掉界面上不好看的地方。他的做法是把验收步骤写成一个名叫 verify 的"技能"，也就是一份预先写好、AI 遇到相关任务时会自己调用的做法说明。同一个项目里想放多少个都可以，AI 知道该用哪一个。</span></li>
+          </ul>
+
+          <h4 class="blk">AI 判断失误，常常是因为它掌握的情况不够</h4>
+          <ul class="points">
+            <li><b>把平时用的工具接给它。</b><span class="eg">Boris 发现，AI 判断失误或者没从全局考虑，原因常常很简单：它掌握的上下文不够，也就是这次对话里它能看到的资料太少。他每次都会反问自己：换成是我，需要看到哪些资料才能把这件事做得更好？他给 Claude Code 接入了程序员存放代码的网站 GitHub、办公聊天软件 Slack、谷歌的在线文档等一批日常工作用的工具。这些本来就是他和同事每天在用的，接给 AI 之后，AI 能看到的就和他一样了。</span></li>
+            <li><b>把团队的原则写成文档，和代码放在一起。</b><span class="eg">他开始把团队做产品时遵循的原则写成文档，放进存代码的地方：一份讲产品原则，一份讲设计原则，一份讲安全和可能出哪些风险。这样，人和 AI 用的是同一套准则。AI 会按团队的方式做事，而不是凭自己的默认想法去猜产品该怎么运作。其中讲风险的那份格外管用。没有写明安全上的界线时，AI 往往按最坏的情况去想，变得过于保守。把真正在意的风险写清楚，它的判断就合理得多。</span></li>
+          </ul>
+
+          <h4 class="blk">让它自己接着干</h4>
+          <ul class="points">
+            <li><b>固定要做的杂活，交给"例行任务"。</b><span class="eg">例行任务能让 AI 按固定的计划自动干活，不用每次去催。Boris 每周都用它处理一堆维护上的杂活，比如清理没用的代码、让文档跟着代码同步更新。想建一个，直接跟 AI 说一声就行，不用花大把时间写一条完美的指令。</span></li>
+            <li><b>该不该放行，让另一个 AI 来判断。</b><span class="eg">AI 每执行一步操作，都要等人点"同意"，人就走不开。Boris 现在在所有场景都开着"自动模式"，由第二个 Claude 替人判断这次操作该不该放行。他说，这个功能完全免费，判断已经相当准。如果它拦下了不该拦的操作，可以告诉它这次放行，或者以后一律放行。</span></li>
+          </ul>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>讲解视频和能点着看的页面</b>：接手一大堆别人写的代码时，或者让 AI 搭出一个复杂的系统之后，他喜欢让 AI 做一段带解说的视频，或者一个能交互的页面，先从整体上弄明白它是怎么运作的，再接着追问。他的体会是，这就像和同事站在白板前讨论。他用的指令大意是：制作一段带语音旁白的讲解视频，说明这些代码的整体结构是怎样运作的，时长 15 秒左右。</li>
+              <li><b>在"项目"里把大块任务交出去</b>：他同时开着几个"项目"，也就是 Claude 桌面应用里互相分开的工作空间，把大块的任务分别交给它们，由 Claude 自己安排其他的 AI 去做，遇到需要人帮忙的地方才来找他。大约半年前，他把这些工作都搬到了云端，也就是远程的计算机上。这样笔记本电脑可以合上，AI 能无人值守地连续工作几个小时、几天甚至几周。只有排查 Wi-Fi 变慢这类只能在本机处理的事，他才在本地做。</li>
+              <li><b>检查和批准代码，大多交给了 AI</b>：在 Anthropic，检查新写的代码、处理检查中发现的问题直到它被正式采用、最后的批准，这三个环节绝大多数都由 Claude 完成。Boris 说，人的负担因此大大减轻，代码的可靠性和质量反而提高了，因为 AI 查得比人更细致、更彻底。</li>
+              <li><b>让它想办法把东西做得更快更小</b>：从 Opus 4.8 这个模型开始，他发现 AI 很擅长做性能优化，比如缩短自动检查的耗时、缩小软件包的体积、让页面加载得更快。他给的一条指令是：点了某个按钮之后，页面加载时间要压到 500 毫秒以内，不断修改和测试，直到达标。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <article class="thread" id="v107-2">
+      <div class="thread-top"><span class="thread-ix">02</span><h3>做 AI 产品，要往前看三到六个月</h3></div>
+      <div class="meta"><span class="tag">干货·访谈</span><span class="sep">·</span>宝玉AI（译自 AI 公司 Anthropic 官方频道发布的一段对话，嘉宾是公司的联合创始人 Jared Kaplan 和产品负责人 Dianne Penn；两人谈的是自家的模型和做法，带产品立场）<span class="sep">·</span><a href="https://mp.weixin.qq.com/s/toKIKL85N75asojQ6Htk6w">原文</a></div>
+      <div class="thread-body">
+        <div class="core"><b>核心：</b>AI 公司 Anthropic 的联合创始人 Jared Kaplan 和产品负责人 Dianne Penn，在一场面向创业者的对话里，反复劝大家按下一代模型来做产品，也就是不要只围着今天的 AI 已经能做好的事来设计。他们建议往前看三到六个月。Dianne 说，人们常高估 AI 在一周或一个月里的进步，<b>却严重低估一年之后的能力</b>。</div>
+
+        <div class="detail">
+          <h4 class="blk">现在跑不通的点子，可能是好事</h4>
+          <ul class="points">
+            <li><b>留出一部分精力，做眼下还不成熟的尝试。</b><span class="eg">Dianne 说，只围着今天已有的用户和场景转，思路很容易被框死。她建议留出一部分精力做原型，也就是先做一个粗糙的早期版本来试；在公司内部，也可以常办黑客松，让大家在限定时间里做出作品。一个点子现在跑起来还不稳，反而是件好事：等两个月后新模型出来，它可能就突然跑通了。</span></li>
+            <li><b>一年前没做成的想法，拿出来重试。</b><span class="eg">Dianne 建议把一年前试过、但没跑通的想法，放到最新的模型上再跑一遍，结果可能会让人大吃一惊。Jared 也一直鼓励大家，拿能力最强的模型去试那些眼下看起来还不太可能、甚至不太合理的事。他的理由是，不久之后它就会变得可行，而这样做的人已经跑在前面了。</span></li>
+          </ul>
+
+          <h4 class="blk">一项新能力，要等很久才能交给所有人</h4>
+          <ul class="points">
+            <li><b>能用了，也未必马上交给普通用户。</b><span class="eg">两人拿一项叫 Computer Use 的能力举例，它让 AI 可以自己操作计算机。Dianne 说，很多人以为新能力是研究做完、交给产品部门就上线，实际上是一轮一轮来回磨合。他们早在最初的 Claude 3 模型上就试过，跑不通。到后来的 Claude 3.5 Sonnet 升级版，它开始能用了，但只够先交给开发者和早期客户做实验。又等了 6 个月以上，才把它做成普通用户也能用的完整产品。什么时候拿出来，要看面向哪类用户，想达到什么目标。主持人补充，这项能力起初是一点一点稳步进步，后来突然飞跃，一下子解锁了一大批新的用法。</span></li>
+          </ul>
+
+          <h4 class="blk">AI 还有哪些本事没被用上</h4>
+          <ul class="points">
+            <li><b>编程以外，AI 开始能做又长又复杂的工作。</b><span class="eg">Jared 每拿到一个新模型，都会出同一道题：让 Claude 把公司内部聊天记录和在线文档里的全部内容汇总起来，起草一份"公司下一步该怎么走"的战略。过去的模型做得很差，不知道该抓什么重点，写出来的东西空泛，没有洞见。在最新的几代模型上，他说自己开始看到一部分真正的判断力和策略感。他还提到，很多人正在用 Opus 5.5 这个模型制作可爱的动画短片，而这并不在 Anthropic 专门训练的目标里。所以他也建议大家多摸索新模型，看它身上有没有对自己的业务有用的新本事。</span></li>
+            <li><b>除了要成品，还可以向 AI 要判断。</b><span class="eg">Dianne 觉得，大家现在多是把自己已经知道该怎么做的事交给 AI，比如做一张财务表格。下一步可以反过来问它的看法："这是不是最合适的形式？""换一种做法会带来什么结果？"她认为，让 AI 多做预测和推演，是值得往前推一步的方向。</span></li>
+          </ul>
+
+          <h4 class="blk">别只打磨界面，要去读懂 AI 和用户</h4>
+          <ul class="points">
+            <li><b>用户到底想做什么，藏在对话记录里。</b><span class="eg">主持人说，很多人感觉像"在流沙上建高楼"：底下的模型一直在变，围着它搭起来的东西很快就用不上了。Dianne 认为，现在被高估的是对界面像素的过度讲究，被低估的是沉下心读用户的真实对话记录，弄清用户到底想完成什么。做智能体产品时尤其如此。智能体是能自己动手干活的 AI 程序，要钻进细节，看清用户和它怎样一步步交互，最后得到什么结果。她说，Anthropic 内部很多新产品的点子，就是这样读出来的。界面打磨当然有意义，但如果一个智能体两三个月后就能做完全不同的事，现在花大力气给它雕琢一套一成不变的完美界面，可能并不划算。</span></li>
+            <li><b>碰到 AI 的短板，先想变通的办法。</b><span class="eg">主持人问，遇到现在的模型做不好的地方，是该自己想临时的变通办法，还是等下一代模型来解决。Jared 说，归根结底要看这件事有多大的价值。Anthropic 自己的产品里就用了很多变通办法，而且一直在改。他给 AI 研究员的要求是，最重要的基本功是一遍遍读大量 AI 实际运行时的对话记录，看足够多的真实样本，自己多上手去试。</span></li>
+          </ul>
+          <blockquote>Jared Kaplan 说："那些最会用模型、提示词写得最好的人，靠的不是什么天生才华，就是实验做得足够多。"</blockquote>
+
+          <h4 class="blk">Anthropic 内部的两个做法</h4>
+          <ul class="points">
+            <li><b>大家一起摸索新模型。</b><span class="eg">在 Anthropic，所有人都能看到同事在用 AI 做什么，也可以随时加进公开的讨论，一起用 Claude 推进任务。在后台，不同的 Claude 之间还会互相沟通。比如帮一位同事做项目的 Claude，顺手发现另一位同事的代码里有漏洞，就会主动去提醒，哪怕它手上还有别的项目。Dianne 说，单靠一个人，很难把新一代模型的好用法全部想出来。大家这样公开地一起摸索，整个团队会快得多。</span></li>
+            <li><b>先花两小时做个原型，再决定做不做。</b><span class="eg">Dianne 说，他们的产品团队主要靠两件事：一是评测，也就是一套用来给 AI 打分的题目；二是先做原型。现在试错一个新想法的成本很低，所以第一步不再是写一份 6 页的愿景文档，而是先问自己：能不能限定 2 小时把它做出来试一试？能不能找几位真实的用户或同事马上验证？在负责孵化新产品的 Anthropic Labs，每两周就有一个决策点：这个原型是继续做，还是转向新的点子。</span></li>
+          </ul>
+
+          <div class="more">
+            <div class="lb">延伸 · 原文还聊了这些（感兴趣可点原文）</div>
+            <ul>
+              <li><b>大公司做不完所有的事</b>：主持人问到"平台风险"，也就是担心做 AI 的大公司亲自下场，把创业公司的业务吃掉。Dianne 不认为哪条赛道已经被封死，她说就算在编程、生命科学这些热门领域，要做的事也多到做不完。Jared 说，老在纠结 AI 成本的，可能正是那些比较无聊的用法。如果一个场景能创造巨大的价值，成本就不是最要紧的，重要的是怎样把这份价值放大。</li>
+              <li><b>形式化验证和商业模式</b>：Jared 看好"形式化验证"，也就是用数学方法严格证明一段程序没有错误。他认为接下来一两年，AI 会让软件安全大幅提升。主持人则提醒，随着模型变聪明，怎样向客户交付价值、靠什么收费，这些商业模式上的创新也值得重新想。</li>
+              <li><b>明年可以不再做的事</b>：Jared 选的是半夜爬起来处理系统故障。他认为到了明年，AI 就能替人处理夜间的突发故障，等早上再向人汇报。Dianne 希望大家别再只盯着新手引导这类一成不变的页面，因为 AI 产品是动态变化的。</li>
+              <li><b>给创业者的建议</b>：Jared 建议想办法打造"AI 科学家"，因为模型会大幅加快科学研究。Dianne 讲了一个例子：团队想把类似 Claude Code 的体验带给不写程序的人，做出后来叫 Cowork 的产品。第一次做原型时怎么都不顺，因为中间缺了一层东西，把用户随口说的话，衔接成能做出好结果的做法。他们先补上这一层，做成了 Skills，隔了 9 个月再回头做 Cowork，才真正跑通。她的建议是，围绕用户把问题钻得够深，即使最后做出来的东西和最初的计划不一样，也会挖到有价值的东西。</li>
+            </ul>
+          </div>
+        </div>
+        <button class="expand" aria-expanded="false"><span class="tx">展开全文</span> <span class="ar">▾</span></button>
+      </div>
+    </article>
+
+    <div class="takeaway">
+      <div class="kk">// 本期串读</div>
+      <h3>没做成的记下来，隔段时间再试</h3>
+      <ul class="points">
+        <li>可以把以前用 AI 没做成的事记下来。等新模型发布，或者隔上一两个月，把任务再放大一些交给它。Boris 和 Dianne 都提到，这样重试很可能带来惊喜。</li>
+        <li>动手之前，先看两样东西是否备齐：AI 需要的资料、工具和团队定下的原则，以及让它自己检查成果的办法。缺了哪样，先补上再交给它。</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ==================== VOL.106 ==================== -->
-  <section class="issue active" id="v106">
+  <section class="issue" id="v106">
     <div class="issue-head">
       <div class="issue-vol">VOL.106 / 2026·12·24</div>
       <h2 class="issue-theme">快，还要让人放心</h2>
